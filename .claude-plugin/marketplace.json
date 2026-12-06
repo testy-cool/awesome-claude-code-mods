@@ -1568,6 +1568,29 @@
         "repo": "pedrowillen/claude-agent-tree"
       },
       "license": "MIT"
+    },
+    {
+      "name": "black-hole-theme",
+      "description": "A living black hole behind the Claude desktop app: it reacts to Claude's work, model and limits, keeps subagents in orbit, goes dormant when the cache goes cold, and has a status line and space ambience.",
+      "author": {
+        "name": "Bruce Po Shu King",
+        "url": "https://github.com/MrBruceKing"
+      },
+      "homepage": "https://github.com/MrBruceKing/claude-black-hole-theme",
+      "license": "MIT",
+      "category": "appearance",
+      "tags": [
+        "mod",
+        "theme",
+        "backdrop",
+        "shader",
+        "statusline",
+        "sound"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "MrBruceKing/claude-black-hole-theme"
+      }
     }
   ]
 }
