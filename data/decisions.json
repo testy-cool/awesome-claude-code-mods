@@ -746,5 +746,177 @@
   "joshotws/desk-panel": {
     "verdict": "skip",
     "at": "2026-11-02"
+  },
+  "REMvisual/claude-handoff": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "leonasdev/copy-buttons": {
+    "verdict": "keep",
+    "at": "2026-12-08"
+  },
+  "jaklimoff/claude-grammar": {
+    "verdict": "keep",
+    "at": "2026-12-08"
+  },
+  "Abdoul-sudo/worklog": {
+    "verdict": "keep",
+    "at": "2026-12-08"
+  },
+  "KyongSik-Yoon/cc-desktop-mod": {
+    "verdict": "keep",
+    "at": "2026-12-08"
+  },
+  "hoobnn/hoobnn-agent-mods": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "SimakovIgor/pixel-buddy": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "againest1/bilingual-view": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "zirkelc/agent-journal": {
+    "verdict": "keep",
+    "at": "2026-12-08"
+  },
+  "Civalski/claujev": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "avtc/avtc-pi-session-owl": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "DNSZLSK/latentis": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "Quinnod345/ponder": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "Gerrux/claude-load": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "Ryan-LT/claude-mods": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "shimo4228/harness-scope": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "nidhinvijay/crabby": {
+    "verdict": "keep",
+    "at": "2026-12-08"
+  },
+  "T-AI-Labs/claude-code-mods": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "testy-cool/awesome-claude-code-mods": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "Singh-AP/awesome-claude-mods": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "desuqcafe/cc-mascot": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "ychampion/ystack": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "kaameo-lab/sidecar": {
+    "verdict": "keep",
+    "at": "2026-12-08"
+  },
+  "pedrovelasquez9/review-radar": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "davidar/claude-idle-compact": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "connorchuang32/claude-usage-stats": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "nocashflow/claude-cyberpunk-themes": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "Kolibee-GmbH/m2b": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "Noah-OS/longhaul": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "paragpandyareal/session-dock": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "PickleBoxer/pstack": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "abdelrahmanzied/claude-muslim": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "emergentai/claude-code-rich-ui": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "jrlprost/claude-code-mods": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "pablodiazjorge/rea-casebook": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "legostin/wirepane": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "SeongGwangJu/k-mods": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "Hula-Hoop-AI/supermods": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "paul-van-cotthem/claude-convo-color": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "dimka3553/claudopus": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "sofumel/reinwatch": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "kennywu411-dev/honestly": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "ArdaYMC/claude-team-colors": {
+    "verdict": "skip",
+    "at": "2026-12-08"
   }
 }

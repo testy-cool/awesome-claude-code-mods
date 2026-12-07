@@ -1568,6 +1568,191 @@
         "repo": "pedrowillen/claude-agent-tree"
       },
       "license": "MIT"
+    },
+    {
+      "name": "copy-buttons",
+      "description": "Claude Code copy buttons: copy a reply, a code block or a table with one click",
+      "author": {
+        "name": "leonasdev",
+        "url": "https://github.com/leonasdev"
+      },
+      "homepage": "https://github.com/leonasdev/copy-buttons",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "leonasdev/copy-buttons"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "claude-grammar",
+      "description": "Checks the English of each prompt you send to Claude Code, shows the fixes under it, and keeps them so /grammar stats and /grammar review show the mistakes you make most",
+      "author": {
+        "name": "jaklimoff",
+        "url": "https://github.com/jaklimoff"
+      },
+      "homepage": "https://github.com/jaklimoff/claude-grammar",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "jaklimoff/claude-grammar"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "worklog",
+      "description": "Claude Code mod to automatically track time, tokens and API price for each project, with a yearly activity heatmap and 8 themes to choose from.",
+      "author": {
+        "name": "Abdoul-sudo",
+        "url": "https://github.com/Abdoul-sudo"
+      },
+      "homepage": "https://github.com/Abdoul-sudo/worklog",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "Abdoul-sudo/worklog"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "desk-asana",
+      "description": "Claude Code mod that opens your Asana tasks in a side pane (/desk-asana): the tasks assigned to you, a search across the workspace and your projects' tasks by section, with details, comments, adding a comment, assignee, dropdown fields and status. Reads Asana through the Asana MCP server Claude Code already has connected. Pairs with desk-look",
+      "author": {
+        "name": "KyongSik-Yoon",
+        "url": "https://github.com/KyongSik-Yoon"
+      },
+      "homepage": "https://github.com/KyongSik-Yoon/cc-desktop-mod/tree/main/desk-asana",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "git-subdir",
+        "url": "KyongSik-Yoon/cc-desktop-mod",
+        "path": "desk-asana"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "desk-plan",
+      "description": "Claude Code mod that asks for plan approval (ExitPlanMode) in a card above the prompt instead of the full-screen engine dialog, with the plan open in desk-look's preview pane: 1 approves, 2 views the plan, type what to change or comment on plan lines in the pane (c, then 3) to send it back, 9 for the engine dialog. Needs desk-look",
+      "author": {
+        "name": "KyongSik-Yoon",
+        "url": "https://github.com/KyongSik-Yoon"
+      },
+      "homepage": "https://github.com/KyongSik-Yoon/cc-desktop-mod/tree/main/desk-plan",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "git-subdir",
+        "url": "KyongSik-Yoon/cc-desktop-mod",
+        "path": "desk-plan"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "desk-review",
+      "description": "Claude Code mod with a /desk-review:simplify-review skill (/simplify, then /code-review medium) whose report opens in a side pane: each fixed, skipped, found or dismissed item with its reason, its diff or current source unfolding in place, and the file opened in desk-look's diff pane. Needs desk-look",
+      "author": {
+        "name": "KyongSik-Yoon",
+        "url": "https://github.com/KyongSik-Yoon"
+      },
+      "homepage": "https://github.com/KyongSik-Yoon/cc-desktop-mod/tree/main/desk-review",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "git-subdir",
+        "url": "KyongSik-Yoon/cc-desktop-mod",
+        "path": "desk-review"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "desk-slack",
+      "description": "Claude Code mod that opens the Slack DMs and group DMs sent to you as conversations in a side pane (/desk-slack): recent messages, replying, closing, and a notification when a new one arrives. Reads Slack through the Slack MCP server Claude Code already has connected. Pairs with desk-look, whose status band shows the unread count",
+      "author": {
+        "name": "KyongSik-Yoon",
+        "url": "https://github.com/KyongSik-Yoon"
+      },
+      "homepage": "https://github.com/KyongSik-Yoon/cc-desktop-mod/tree/main/desk-slack",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "git-subdir",
+        "url": "KyongSik-Yoon/cc-desktop-mod",
+        "path": "desk-slack"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "agent-journal",
+      "description": "A journal written by your agent, autonomously. One small markdown file per milestone, written as the work happens, in a format built to be scanned with grep and ls.",
+      "author": {
+        "name": "zirkelc",
+        "url": "https://github.com/zirkelc"
+      },
+      "homepage": "https://github.com/zirkelc/agent-journal/tree/main/claude-code",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "git-subdir",
+        "url": "zirkelc/agent-journal",
+        "path": "claude-code"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "crabby",
+      "description": "A tiny pixel crab for Claude Code (Windows)",
+      "author": {
+        "name": "nidhinvijay",
+        "url": "https://github.com/nidhinvijay"
+      },
+      "homepage": "https://github.com/nidhinvijay/crabby",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "nidhinvijay/crabby"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "sidecar",
+      "description": "A side pane with buttons for Claude's options and questions, a session summary, a work diagram, and a log of the conversation",
+      "author": {
+        "name": "kaameo-lab",
+        "url": "https://github.com/kaameo-lab"
+      },
+      "homepage": "https://github.com/kaameo-lab/sidecar",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "kaameo-lab/sidecar"
+      },
+      "license": "MIT"
     }
   ]
 }
