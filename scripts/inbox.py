@@ -41,18 +41,35 @@ def github(url, token):
 def topic_repos(token):
     """{full_name: search result} for every repo tagged with one of TOPICS.
 
+    GitHub search returns at most 1000 results per query, so a topic with
+    more is split into creation-date ranges until each range fits.
     A failed request raises, so a bad run never empties the inbox."""
     repos = {}
-    for topic in TOPICS:
+
+    def search(query, page):
+        q = urllib.parse.quote(query)
+        return github(f"https://api.github.com/search/repositories?q={q}&per_page=100&page={page}", token)
+
+    def collect(topic, start, end):
+        query = f"topic:{topic} created:{start:%Y-%m-%dT%H:%M:%SZ}..{end:%Y-%m-%dT%H:%M:%SZ}"
+        data = search(query, 1)
+        if data["total_count"] > 1000 and start < end:
+            mid = start + (end - start) // 2
+            collect(topic, start, mid)
+            collect(topic, mid + datetime.timedelta(seconds=1), end)
+            return
         page = 1
         while True:
-            q = urllib.parse.quote(f"topic:{topic}")
-            data = github(f"https://api.github.com/search/repositories?q={q}&per_page=100&page={page}", token)
             for r in data["items"]:
                 repos[r["full_name"]] = r
-            if len(data["items"]) < 100:
+            if len(data["items"]) < 100 or page == 10:
                 break
             page += 1
+            data = search(query, page)
+
+    now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None)
+    for topic in TOPICS:
+        collect(topic, datetime.datetime(2008, 1, 1), now)
     return repos
 
 
