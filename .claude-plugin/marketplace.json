@@ -1753,6 +1753,78 @@
         "repo": "kaameo-lab/sidecar"
       },
       "license": "MIT"
+    },
+    {
+      "name": "claude-loadout",
+      "description": "Every skill and plugin Claude Code has equipped, in one pane: what each does, where it came from, what it costs, and fixes for what's broken.",
+      "author": {
+        "name": "webdevnerdstuff",
+        "url": "https://github.com/webdevnerdstuff"
+      },
+      "homepage": "https://github.com/webdevnerdstuff/claude-loadout",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "webdevnerdstuff/claude-loadout"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "conso-bar",
+      "description": "The usage panel for Claude Code: rate limits, context, costs and live agents, in your language",
+      "author": {
+        "name": "PoPs9444",
+        "url": "https://github.com/PoPs9444"
+      },
+      "homepage": "https://github.com/PoPs9444/conso-bar",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "PoPs9444/conso-bar"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "statusline-pro",
+      "description": "A configurable status line under the prompt: model, effort, context, rate limits, directory, git, cost and badges from other mods. Settings: /statusline-pro settings.",
+      "author": {
+        "name": "alexcloudstar",
+        "url": "https://github.com/alexcloudstar"
+      },
+      "homepage": "https://github.com/alexcloudstar/statusline-pro",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "alexcloudstar/statusline-pro"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "workspace",
+      "description": "A workspace pane for Claude Code: files, a This Turn view of Claude's edits with diff and revert, usage stats, , file changes, tasks, VS Code style source control, and GitHub pull requests and issues.",
+      "author": {
+        "name": "pinkpixel-dev",
+        "url": "https://github.com/pinkpixel-dev"
+      },
+      "homepage": "https://github.com/pinkpixel-dev/claude-workspace",
+      "category": "appearance",
+      "tags": [
+        "mod"
+      ],
+      "source": {
+        "source": "github",
+        "repo": "pinkpixel-dev/claude-workspace"
+      },
+      "license": "Apache-2.0"
     }
   ]
 }

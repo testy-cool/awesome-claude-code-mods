@@ -918,5 +918,69 @@
   "ArdaYMC/claude-team-colors": {
     "verdict": "skip",
     "at": "2026-12-08"
+  },
+  "webdevnerdstuff/claude-loadout": {
+    "verdict": "keep",
+    "at": "2026-12-08"
+  },
+  "PoPs9444/conso-bar": {
+    "verdict": "keep",
+    "at": "2026-12-08"
+  },
+  "kenryu42/just-so-you-know": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "Gnosis333/mod_gallery": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "viscolex/claudex": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "moneycode11101-svg/claude-code-live-viewer": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "comertial/comertial-mods": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "alinaqi/mixture-of-models-claude-mod": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "Albert-ycc/prompt-polish": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "saksham10arora-dotcom/awesome-claude-mods": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "GruperTal/claude-pin-message": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "rapha-rodrigues/cc-focusdeck": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "calmtiger86/oh-my-toolbelt": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "nocodehack/swiss-knife": {
+    "verdict": "skip",
+    "at": "2026-12-08"
+  },
+  "alexcloudstar/statusline-pro": {
+    "verdict": "keep",
+    "at": "2026-12-08"
+  },
+  "pinkpixel-dev/claude-workspace": {
+    "verdict": "keep",
+    "at": "2026-12-08"
   }
 }
