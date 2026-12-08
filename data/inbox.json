@@ -1,14 +1,319 @@
 {
+ "michalstrnadel/agentbar-mods": {
+  "repo": "michalstrnadel/agentbar-mods",
+  "name": "agentbar-mods",
+  "description": "Claude Code mods that see every coding agent: Codex, Gemini CLI, Cursor, Copilot waiting on you, file collisions, blast radius of commands, rate-limit forecast, wrapped. They show, never approve.",
+  "url": "https://github.com/michalstrnadel/agentbar-mods",
+  "stars": 0,
+  "pushedAt": "2026-12-08T14:53:25Z",
+  "createdAt": "2026-12-08T10:29:55Z",
+  "license": "MIT",
+  "commits": 11,
+  "firstSeen": "2026-12-08",
+  "inCatalogue": false,
+  "mods": []
+ },
+ "shwetankumar/plan-usage-indicator": {
+  "repo": "shwetankumar/plan-usage-indicator",
+  "name": "plan-usage-indicator",
+  "description": "Claude Code mod: plan usage and reset countdowns above the prompt.",
+  "url": "https://github.com/shwetankumar/plan-usage-indicator",
+  "stars": 0,
+  "pushedAt": "2026-12-08T01:17:17Z",
+  "createdAt": "2026-12-07T22:19:39Z",
+  "license": "MIT",
+  "commits": 18,
+  "firstSeen": "2026-12-08",
+  "inCatalogue": false,
+  "mods": []
+ },
+ "coding-island-js/cold-call-script": {
+  "repo": "coding-island-js/cold-call-script",
+  "name": "cold-call-script",
+  "description": "Claude Code skill: a one-page phone script you can read live on a cold call",
+  "url": "https://github.com/coding-island-js/cold-call-script",
+  "stars": 0,
+  "pushedAt": "2026-12-07T21:13:21Z",
+  "createdAt": "2026-12-07T17:36:32Z",
+  "license": "MIT",
+  "commits": 2,
+  "firstSeen": "2026-12-08",
+  "inCatalogue": false,
+  "mods": []
+ },
+ "danielrispler/claude-code-sidechat": {
+  "repo": "danielrispler/claude-code-sidechat",
+  "name": "claude-code-sidechat",
+  "description": "Live translator and side window for Claude Code: read each turn in your language and ask follow-ups off the main context. Works in any language, including right-to-left ones. | Claude Code 实时翻译侧边窗口：用你的语言阅读每一轮对话，追问不进入主会话的上下文。支持任意语言，包括从右到左的文字。",
+  "url": "https://github.com/danielrispler/claude-code-sidechat",
+  "stars": 1,
+  "pushedAt": "2026-12-08T16:26:13Z",
+  "createdAt": "2026-12-04T16:07:38Z",
+  "license": "MIT",
+  "commits": 35,
+  "firstSeen": "2026-12-08",
+  "inCatalogue": false,
+  "mods": []
+ },
+ "LilianMLG/revo-flow": {
+  "repo": "LilianMLG/revo-flow",
+  "name": "revo-flow",
+  "description": "One request becomes a plan, a team of sub-agents with a live progress bar each, and a verification gate (lint, types, related tests, CRAP score, optional proof in Chrome or on a phone) that must pass before the flow is called done. Opens the pull request, never merges it. Full docs in French (README.fr.md).",
+  "url": "https://github.com/LilianMLG/revo-flow",
+  "stars": 4,
+  "pushedAt": "2026-12-08T17:53:25Z",
+  "createdAt": "2026-10-12T08:56:27Z",
+  "license": "MIT",
+  "commits": 89,
+  "firstSeen": "2026-12-08",
+  "inCatalogue": true,
+  "mods": [
+   {
+    "id": "LilianMLG/revo-flow:.",
+    "name": "revo-flow",
+    "path": ".",
+    "description": "One request becomes a plan, a team of sub-agents with a live progress bar each, and a verification gate (lint, types, related tests, CRAP score, optional proof in Chrome or on a phone) that must pass before the flow is called done. Opens the pull request, never merges it. Full docs in French (README.fr.md).",
+    "url": "https://github.com/LilianMLG/revo-flow",
+    "reach": {
+     "level": 2,
+     "name": "writes or runs",
+     "labels": [
+      "runs processes",
+      "writes files",
+      "drives Claude",
+      "reads files",
+      "reads env vars",
+      "reads machine details",
+      "reads the transcript",
+      "reads mod state",
+      "persists state",
+      "draws"
+     ]
+    },
+    "sees": [
+     "subagent spawns",
+     "? calls",
+     "AskUserQuestion calls",
+     "Edit calls",
+     "Write calls",
+     "NotebookEdit calls",
+     "classic hooks",
+     "every tool call",
+     "compaction"
+    ],
+    "draws": [
+     "AbovePrompt",
+     "Pane",
+     "TurnDuration"
+    ],
+    "hooks": [
+     {
+      "event": "session.start",
+      "matcher": {}
+     },
+     {
+      "event": "command.run",
+      "matcher": {
+       "command": "revo-flow"
+      }
+     },
+     {
+      "event": "turn.start",
+      "matcher": {}
+     },
+     {
+      "event": "turn.complete",
+      "matcher": {}
+     },
+     {
+      "event": "turn.step",
+      "matcher": {}
+     },
+     {
+      "event": "agent.spawn",
+      "matcher": {}
+     },
+     {
+      "event": "tool.call",
+      "matcher": {
+       "tool": "?"
+      }
+     },
+     {
+      "event": "tool.call",
+      "matcher": {
+       "tool": "AskUserQuestion"
+      }
+     },
+     {
+      "event": "tool.call",
+      "matcher": {
+       "tool": "?"
+      }
+     },
+     {
+      "event": "tool.call",
+      "matcher": {
+       "tool": "?"
+      }
+     },
+     {
+      "event": "tool.call",
+      "matcher": {
+       "tool": "?"
+      }
+     },
+     {
+      "event": "tool.call",
+      "matcher": {
+       "tool": "?"
+      }
+     },
+     {
+      "event": "tool.call",
+      "matcher": {
+       "tool": "?"
+      }
+     },
+     {
+      "event": "tool.call",
+      "matcher": {
+       "tool": "?"
+      }
+     },
+     {
+      "event": "tool.call",
+      "matcher": {
+       "tool": "Edit"
+      }
+     },
+     {
+      "event": "tool.call",
+      "matcher": {
+       "tool": "Write"
+      }
+     },
+     {
+      "event": "tool.call",
+      "matcher": {
+       "tool": "NotebookEdit"
+      }
+     },
+     {
+      "event": "tool.call",
+      "matcher": {
+       "tool": "?"
+      }
+     },
+     {
+      "event": "classic.Stop",
+      "matcher": {}
+     },
+     {
+      "event": "agent.offer",
+      "matcher": {
+       "agent": "?"
+      }
+     },
+     {
+      "event": "agent.offer",
+      "matcher": {
+       "agent": "?"
+      }
+     },
+     {
+      "event": "tool.call",
+      "matcher": {}
+     },
+     {
+      "event": "session.measure",
+      "matcher": {}
+     },
+     {
+      "event": "session.compact",
+      "matcher": {}
+     },
+     {
+      "event": "ui.close",
+      "matcher": {}
+     },
+     {
+      "event": "ui.render",
+      "matcher": {
+       "component": "AbovePrompt"
+      }
+     },
+     {
+      "event": "ui.render",
+      "matcher": {
+       "component": "Pane",
+       "requestId": "revo-flow"
+      }
+     },
+     {
+      "event": "ui.render",
+      "matcher": {
+       "component": "TurnDuration"
+      }
+     }
+    ],
+    "calls": [
+     "$.agent.list",
+     "$.agent.register",
+     "$.agent.spawn",
+     "$.clock.after",
+     "$.clock.every",
+     "$.clock.now",
+     "$.command.register",
+     "$.env.get",
+     "$.fs.exists",
+     "$.fs.list",
+     "$.fs.read",
+     "$.fs.stat",
+     "$.fs.write",
+     "$.model.complete",
+     "$.process.run",
+     "$.process.spawn",
+     "$.prompt.submit",
+     "$.session.info",
+     "$.session.messages",
+     "$.session.model",
+     "$.session.repo",
+     "$.session.root",
+     "$.session.surfaces",
+     "$.session.usage",
+     "$.state.get",
+     "$.state.set",
+     "$.store.delete",
+     "$.store.get",
+     "$.store.keys",
+     "$.store.set",
+     "$.tool.call",
+     "$.tool.register",
+     "$.turn.abort",
+     "$.ui.ask",
+     "$.ui.close",
+     "$.ui.invalidate",
+     "$.ui.notify",
+     "$.ui.open",
+     "$.ui.panes",
+     "$.ui.resolve",
+     "$.ui.status",
+     "$.ui.toast"
+    ]
+   }
+  ]
+ },
  "bbuehne/cc-docket": {
   "repo": "bbuehne/cc-docket",
   "name": "cc-docket",
   "description": "A Claude Code mod: a pane that queues Claude's questions for you, so they neither scroll by nor pause the session",
   "url": "https://github.com/bbuehne/cc-docket",
-  "stars": 0,
-  "pushedAt": "2026-12-07T22:18:14Z",
+  "stars": 2,
+  "pushedAt": "2026-12-08T17:51:34Z",
   "createdAt": "2026-12-07T18:52:25Z",
   "license": "MIT",
-  "commits": 23,
+  "commits": 43,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -19,10 +324,10 @@
   "description": "An IDE-grade Git source control panel for Claude Desktop, powered by the Claude Code Mods API.",
   "url": "https://github.com/Refinex-Space/claude-desktop-git",
   "stars": 0,
-  "pushedAt": "2026-12-07T15:42:58Z",
+  "pushedAt": "2026-12-08T01:27:18Z",
   "createdAt": "2026-12-07T11:06:04Z",
   "license": "MIT",
-  "commits": 9,
+  "commits": 11,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -33,10 +338,10 @@
   "description": "Pixel-art RPG progress panel for Claude Code: a hero that levels up, gets tired and turns your agent's tasks into quests. 7 characters, XP, prestige, 8-bit sounds. Free plugin (mod) for AI coding agents.",
   "url": "https://github.com/userlg/claude-adventure-mod",
   "stars": 0,
-  "pushedAt": "2026-12-07T13:13:36Z",
+  "pushedAt": "2026-12-08T12:46:46Z",
   "createdAt": "2026-12-07T01:16:07Z",
-  "license": null,
-  "commits": 20,
+  "license": "MIT",
+  "commits": 22,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -103,10 +408,10 @@
   "description": "Claude Code mod: watch the test runs your AI agents start, live, across 30 runners, and send failing tests to a new session to fix",
   "url": "https://github.com/devsoftx/test-monitor",
   "stars": 0,
-  "pushedAt": "2026-12-07T05:26:17Z",
+  "pushedAt": "2026-12-08T04:42:53Z",
   "createdAt": "2026-12-06T01:33:48Z",
   "license": "MIT",
-  "commits": 14,
+  "commits": 16,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -131,10 +436,10 @@
   "description": "Claude Code mod that waits out rate limits, usage windows, overload, and server errors, then automatically resumes conversations and subagents.",
   "url": "https://github.com/flaviomartil/auto-retry",
   "stars": 1,
-  "pushedAt": "2026-12-07T01:16:58Z",
+  "pushedAt": "2026-12-08T12:48:45Z",
   "createdAt": "2026-12-05T22:49:37Z",
   "license": "MIT",
-  "commits": 7,
+  "commits": 8,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -145,10 +450,10 @@
   "description": "Claude Code mod: an animated Moebius band as an infinity sign behind the Claude desktop app (GPU shader), with a context gauge running round the loop, dark and light palettes.",
   "url": "https://github.com/MoebiuS451/claude-desktop-moebius",
   "stars": 0,
-  "pushedAt": "2026-12-07T12:42:16Z",
+  "pushedAt": "2026-12-08T16:03:57Z",
   "createdAt": "2026-12-05T21:26:37Z",
   "license": "MIT",
-  "commits": 19,
+  "commits": 20,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -228,7 +533,7 @@
   "name": "personal-pin",
   "description": "Claude Code mod that pins Artifacts and Remote Control (/rc) to a designated account while keeping inference on the active session account.",
   "url": "https://github.com/flaviomartil/personal-pin",
-  "stars": 10,
+  "stars": 13,
   "pushedAt": "2026-12-07T01:16:34Z",
   "createdAt": "2026-12-05T13:26:26Z",
   "license": "MIT",
@@ -257,7 +562,7 @@
   "description": "Unofficial Claude Code modpack: one plugin, every feature a switch in /config.",
   "url": "https://github.com/gosuda/claude-code-modpack",
   "stars": 1,
-  "pushedAt": "2026-12-06T16:14:14Z",
+  "pushedAt": "2026-12-08T07:50:31Z",
   "createdAt": "2026-12-04T20:59:27Z",
   "license": "Apache-2.0",
   "commits": 47,
@@ -299,10 +604,10 @@
   "description": "Claude Code mods that run a cheap side check over your conversation and show one note above the prompt: you-should-know, are-you-sure, and a template to shape your own",
   "url": "https://github.com/movsq/claude-side-chicks",
   "stars": 2,
-  "pushedAt": "2026-12-07T19:49:35Z",
+  "pushedAt": "2026-12-08T12:29:43Z",
   "createdAt": "2026-12-04T12:56:18Z",
   "license": "MIT",
-  "commits": 17,
+  "commits": 20,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -327,10 +632,10 @@
   "description": "Albert Nahas's Claude Code setup as one plugin: skills for running agents, reviewing code and shipping work, plus opt-in hooks (stale-checkout guard, self-check, core values, eval loop).",
   "url": "https://github.com/albertnahas/skills",
   "stars": 0,
-  "pushedAt": "2026-12-07T19:04:53Z",
+  "pushedAt": "2026-12-08T06:35:14Z",
   "createdAt": "2026-12-04T09:13:09Z",
   "license": "MIT",
-  "commits": 6,
+  "commits": 7,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -341,10 +646,10 @@
   "description": "GVTerm: mod para Claude Code con línea de estado, panel de sesión y subagentes, uso, límites, CI y temperaturas (ES/EN)",
   "url": "https://github.com/Zeldris/galivelop-terminal",
   "stars": 0,
-  "pushedAt": "2026-12-07T22:33:33Z",
+  "pushedAt": "2026-12-08T17:58:12Z",
   "createdAt": "2026-12-03T21:16:41Z",
   "license": "MIT",
-  "commits": 415,
+  "commits": 462,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -534,13 +839,13 @@
  "briangtn/claude-touchbar-quota": {
   "repo": "briangtn/claude-touchbar-quota",
   "name": "claude-touchbar-quota",
-  "description": "Claude Code mod: your Claude 5-hour and weekly quotas on the MacBook Pro Touch Bar, a New session button, and Claude's questions answered with one tap",
+  "description": "Claude Code mod for the MacBook Pro Touch Bar: quotas, context, new session, AskUserQuestion answers.",
   "url": "https://github.com/briangtn/claude-touchbar-quota",
   "stars": 0,
-  "pushedAt": "2026-12-01T22:09:36Z",
+  "pushedAt": "2026-12-08T15:21:58Z",
   "createdAt": "2026-12-01T20:02:25Z",
   "license": "MIT",
-  "commits": 3,
+  "commits": 5,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -592,7 +897,7 @@
   "name": "freeShop",
   "description": "freeShop: free, community-made mods for Claude Code (themes, panes, commands, hooks). Add yours by pull request!",
   "url": "https://github.com/Miaoutch/freeShop",
-  "stars": 2,
+  "stars": 3,
   "pushedAt": "2026-12-05T21:43:24Z",
   "createdAt": "2026-12-01T14:13:04Z",
   "license": "MIT",
@@ -663,10 +968,10 @@
   "description": "Bible phrases instead of the gibberish words while Claude Code thinks.",
   "url": "https://github.com/GeRryCh/scriptures-spinner",
   "stars": 3,
-  "pushedAt": "2026-12-03T06:03:33Z",
+  "pushedAt": "2026-12-08T07:13:43Z",
   "createdAt": "2026-11-30T21:19:02Z",
   "license": "MIT",
-  "commits": 3,
+  "commits": 4,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -976,7 +1281,7 @@
   "name": "walkie",
   "description": "A walkie-talkie for your coding agents: talk to every Claude Code and Codex session in VS Code, hands-free, from the couch.",
   "url": "https://github.com/Arhitect-Nagual-Agent/walkie",
-  "stars": 0,
+  "stars": 1,
   "pushedAt": "2026-12-05T01:45:52Z",
   "createdAt": "2026-11-28T07:12:41Z",
   "license": "MIT",
@@ -1103,10 +1408,10 @@
   "description": "A Claude Code mod: watch your sessions and agents as characters on an RTS-style map, in 12 dimensions",
   "url": "https://github.com/Piped-Creations/agent-dimensions",
   "stars": 0,
-  "pushedAt": "2026-12-07T22:34:38Z",
+  "pushedAt": "2026-12-08T15:11:47Z",
   "createdAt": "2026-11-27T03:49:17Z",
   "license": "NOASSERTION",
-  "commits": 41,
+  "commits": 45,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -1659,10 +1964,10 @@
   "description": "🌙 Claude Code, but it's an RPG. A pixel-art mod where every tool call is a monster and your to-do list is a boss fight.",
   "url": "https://github.com/geoaltran/cronicas-de-lua-claude-code",
   "stars": 2,
-  "pushedAt": "2026-12-05T21:03:18Z",
+  "pushedAt": "2026-12-08T06:35:23Z",
   "createdAt": "2026-11-22T19:41:20Z",
   "license": "NOASSERTION",
-  "commits": 50,
+  "commits": 56,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -1770,13 +2075,13 @@
  "rishavm713-create/token-zombie": {
   "repo": "rishavm713-create/token-zombie",
   "name": "token-zombie",
-  "description": "Stop paying for tokens Claude Code wastes. Trims noisy output, warns before overflow, saves your place. Open source (Apache 2.0), no telemetry.",
+  "description": "Local-first Claude Code plugin: trims noisy tool output without hiding errors, warns before a chat gets expensive, saves your place for the next chat. Apache 2.0, no analytics.",
   "url": "https://github.com/rishavm713-create/token-zombie",
   "stars": 1,
-  "pushedAt": "2026-12-07T13:23:56Z",
+  "pushedAt": "2026-12-08T17:54:23Z",
   "createdAt": "2026-11-22T10:58:40Z",
   "license": "Apache-2.0",
-  "commits": 535,
+  "commits": 597,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -1885,10 +2190,10 @@
   "description": "Claude Code plugins: session-hub (multi-repo master/child sessions) and model-router (model and effort routing with a quality loop)",
   "url": "https://github.com/MrBogomips/agent-orchestration",
   "stars": 0,
-  "pushedAt": "2026-12-07T21:48:32Z",
+  "pushedAt": "2026-12-08T17:43:43Z",
   "createdAt": "2026-11-20T20:35:49Z",
   "license": "MIT",
-  "commits": 295,
+  "commits": 297,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -2122,7 +2427,7 @@
   "name": "xiaoke-look",
   "description": "为Claude Code制作的小克（AI模型娘）外观mod Claude-chan illustrated looks for the Claude Code desktop app",
   "url": "https://github.com/bananaeat/xiaoke-look",
-  "stars": 14,
+  "stars": 15,
   "pushedAt": "2026-11-19T01:53:50Z",
   "createdAt": "2026-11-18T16:53:45Z",
   "license": "NOASSERTION",
@@ -2178,7 +2483,7 @@
   "name": "claude-context-breakdown",
   "description": "Claude Code mod: a segmented bar and a pane that show what fills the context window",
   "url": "https://github.com/chapati23/claude-context-breakdown",
-  "stars": 0,
+  "stars": 1,
   "pushedAt": "2026-11-25T14:19:19Z",
   "createdAt": "2026-11-16T19:58:08Z",
   "license": "MIT",
@@ -2235,10 +2540,10 @@
   "description": "Claude Code, with eight arms: one chat runs many jobs at once, with a panel showing each. macOS",
   "url": "https://github.com/dimka3553/codopus",
   "stars": 5,
-  "pushedAt": "2026-12-07T16:17:37Z",
+  "pushedAt": "2026-12-08T17:48:56Z",
   "createdAt": "2026-11-11T19:47:39Z",
   "license": "MIT",
-  "commits": 1975,
+  "commits": 2055,
   "firstSeen": "2026-12-07",
   "inCatalogue": false,
   "mods": []
@@ -2377,10 +2682,10 @@
   "description": "Band above the prompt with the pull requests (GitHub PRs and GitLab merge requests) this session and its subagents created or updated, grouped by ticket key or shared branch, with the next action; click a ref to open it in the browser.",
   "url": "https://github.com/joboyx/my-pr-links",
   "stars": 0,
-  "pushedAt": "2026-12-03T13:15:18Z",
+  "pushedAt": "2026-12-08T15:26:07Z",
   "createdAt": "2026-10-21T08:51:54Z",
   "license": "MIT",
-  "commits": 51,
+  "commits": 54,
   "firstSeen": "2026-12-07",
   "inCatalogue": true,
   "mods": [
@@ -3154,10 +3459,10 @@
   "description": "Engineering workflow skills for Claude Code, built on agent-skills and picked per task by one entry skill",
   "url": "https://github.com/PickleBoxer/pickle",
   "stars": 0,
-  "pushedAt": "2026-11-27T10:58:29Z",
+  "pushedAt": "2026-12-08T09:54:09Z",
   "createdAt": "2026-10-13T12:59:22Z",
   "license": "MIT",
-  "commits": 186,
+  "commits": 199,
   "firstSeen": "2026-12-07",
   "inCatalogue": true,
   "mods": [
@@ -6910,7 +7215,7 @@
   "name": "cc-zh",
   "description": "Claude Code 简体中文 UI mod —— 以静态词典把斜杠命令说明、/config 项、Spinner 词、提示与通知显示为中文。零 token、零网络、不碰官方产物。",
   "url": "https://github.com/jiangnanquan/claude-code-zh/tree/main/mods/cc-zh",
-  "stars": 4,
+  "stars": 5,
   "pushedAt": "2026-11-29T07:28:40Z",
   "createdAt": "2026-08-11T07:42:39Z",
   "license": "MIT",
@@ -7689,11 +7994,11 @@
   "name": "copy-buttons",
   "description": "Claude Code copy buttons: copy a reply, a code block or a table with one click",
   "url": "https://github.com/leonasdev/copy-buttons",
-  "stars": 46,
-  "pushedAt": "2026-12-04T21:01:02Z",
+  "stars": 47,
+  "pushedAt": "2026-12-08T02:19:05Z",
   "createdAt": "2026-10-27T06:08:11Z",
   "license": "MIT",
-  "commits": 100,
+  "commits": 101,
   "firstSeen": "2026-11-16",
   "inCatalogue": false,
   "mods": []
@@ -8081,10 +8386,10 @@
   "description": "Your second brain for Claude Code, one store across all your projects and machines: capture notes, search them, see your tasks, get a small curated distillate in every session, see in a band above the prompt what waits for your answer, and keep or drop what curation proposes in the m2b pane. One add-on, off until set up: a worklog of your agent sessions in herdr.",
   "url": "https://github.com/Kolibee-GmbH/m2b/tree/main/plugins/m2b",
   "stars": 9,
-  "pushedAt": "2026-12-06T18:02:58Z",
+  "pushedAt": "2026-12-08T17:42:36Z",
   "createdAt": "2026-11-09T11:31:05Z",
   "license": "MIT",
-  "commits": 86,
+  "commits": 92,
   "firstSeen": "2026-11-15",
   "inCatalogue": true,
   "mods": [
@@ -9419,10 +9724,10 @@
   "description": "A Claude Code plugin for long sessions and several accounts: a checkpoint, then a compaction at 400k tokens; a chat moved to another of your accounts at a usage limit; where the tokens went. Every measurement published, the misses included.",
   "url": "https://github.com/Noah-OS/longhaul",
   "stars": 4,
-  "pushedAt": "2026-11-24T18:22:39Z",
+  "pushedAt": "2026-12-08T10:47:50Z",
   "createdAt": "2026-10-22T09:32:16Z",
   "license": "MIT",
-  "commits": 481,
+  "commits": 487,
   "firstSeen": "2026-11-13",
   "inCatalogue": false,
   "mods": []
@@ -9848,10 +10153,10 @@
   "description": "Pomodoro for Claude Code and Pi: a break reminder after 25 minutes without one, and a summary from the agent when it helps.",
   "url": "https://github.com/beautifoo/pomodoro",
   "stars": 0,
-  "pushedAt": "2026-11-18T16:19:59Z",
+  "pushedAt": "2026-12-08T14:18:09Z",
   "createdAt": "2026-10-21T15:50:45Z",
   "license": "MIT",
-  "commits": 92,
+  "commits": 93,
   "firstSeen": "2026-11-10",
   "inCatalogue": false,
   "mods": []
@@ -9946,10 +10251,10 @@
   "description": "Claude Code mods: a session map pane, a working dot for the sidebar, and a plan meter",
   "url": "https://github.com/tristanmuzzu/claude-mods",
   "stars": 0,
-  "pushedAt": "2026-12-06T23:49:32Z",
+  "pushedAt": "2026-12-08T08:57:13Z",
   "createdAt": "2026-11-07T11:59:24Z",
   "license": "MIT",
-  "commits": 49,
+  "commits": 50,
   "firstSeen": "2026-11-09",
   "inCatalogue": false,
   "mods": []
@@ -11148,7 +11453,7 @@
   "name": "pixel-buddy",
   "description": "A pixel pet for your Claude Code footer: it hatches, eats what your work drops, levels up, earns rare trophies, does tricks, naps when you are away and plays on clicks",
   "url": "https://github.com/SimakovIgor/pixel-buddy/tree/main/pixel-buddy",
-  "stars": 10,
+  "stars": 9,
   "pushedAt": "2026-11-11T06:21:22Z",
   "createdAt": "2026-11-04T17:29:59Z",
   "license": "MIT",
@@ -11439,10 +11744,10 @@
   "description": "Claude Code plugin and mod that stream coding-agent sessions to BigQuery in the BigQuery Agent Analytics agent_events schema, so you can observe, analyze, and evaluate coding-agent activity alongside your ADK agents.",
   "url": "https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-Plugins",
   "stars": 1,
-  "pushedAt": "2026-12-07T20:25:48Z",
+  "pushedAt": "2026-12-08T17:02:34Z",
   "createdAt": "2026-11-01T03:38:55Z",
   "license": "Apache-2.0",
-  "commits": 97,
+  "commits": 103,
   "firstSeen": "2026-11-04",
   "inCatalogue": false,
   "mods": []
@@ -12753,7 +13058,7 @@
   "description": "A customizable crab colony for Claude Code: live agent activity, usage monitoring and a project map.",
   "url": "https://github.com/SJ-Hariharan/clawboard",
   "stars": 0,
-  "pushedAt": "2026-10-27T21:25:21Z",
+  "pushedAt": "2026-12-08T13:34:05Z",
   "createdAt": "2026-10-27T20:22:34Z",
   "license": "MIT",
   "commits": 8,
@@ -13337,7 +13642,7 @@
   "name": "mod_gallery",
   "description": "Animated Claude Code mods: side panels that change when Claude is idle vs. working (campfire, night train, beach, deep sea...) plus prompt bands. Free, MIT.",
   "url": "https://github.com/Gnosis333/mod_gallery",
-  "stars": 3,
+  "stars": 4,
   "pushedAt": "2026-11-21T03:01:50Z",
   "createdAt": "2026-10-24T13:00:26Z",
   "license": "MIT",
@@ -13590,10 +13895,10 @@
   "description": "Themes and eye-comfort dark modes for the whole Claude desktop app on Mac (Chat tab included): 17 light and dark palettes (pure black OLED too), 11 fonts, chat text sizes and bolder sidebar headers. Plus a no-click Code-tab mod.",
   "url": "https://github.com/gregts/reskin-for-claude",
   "stars": 2,
-  "pushedAt": "2026-12-05T15:14:24Z",
+  "pushedAt": "2026-12-07T22:40:41Z",
   "createdAt": "2026-10-22T19:54:01Z",
   "license": "MIT",
-  "commits": 18,
+  "commits": 21,
   "firstSeen": "2026-10-30",
   "inCatalogue": false,
   "mods": []
@@ -14566,10 +14871,10 @@
   "description": "See Claude Code mods inside the client before you install them. Community catalog + marketplace: one-line install for terminal, desktop and VS Code.",
   "url": "https://github.com/KROU4/claude-code-mod-showroom",
   "stars": 0,
-  "pushedAt": "2026-12-07T13:28:14Z",
+  "pushedAt": "2026-12-08T14:30:04Z",
   "createdAt": "2026-10-20T13:08:04Z",
   "license": "MIT",
-  "commits": 63,
+  "commits": 64,
   "firstSeen": "2026-10-30",
   "inCatalogue": true,
   "mods": [
@@ -33734,7 +34039,7 @@
   "name": "pstack",
   "description": "poteto's rigorous engineering skills (poteto-mode, how/why, architect, verification), ported from Cursor and kept in sync with upstream",
   "url": "https://github.com/PickleBoxer/pstack",
-  "stars": 27,
+  "stars": 30,
   "pushedAt": "2026-10-08T06:38:05Z",
   "createdAt": "2026-10-06T20:29:58Z",
   "license": "MIT",
@@ -35813,7 +36118,7 @@
   "name": "better-claude",
   "description": "Small plugins and mods that make your life (and Claude Code) better",
   "url": "https://github.com/midudev/better-claude",
-  "stars": 316,
+  "stars": 319,
   "pushedAt": "2026-11-24T18:14:43Z",
   "createdAt": "2026-10-05T10:09:42Z",
   "license": "MIT",
@@ -40888,7 +41193,7 @@
   "name": "claude-handoff",
   "description": "Session handoffs for Claude Code: skills that capture decisions, failed approaches and next steps, plus a Claude Code mod (/compact-handoff) that replaces the conversation with a validated handoff and keeps going. A better /compact.",
   "url": "https://github.com/REMvisual/claude-handoff",
-  "stars": 90,
+  "stars": 91,
   "pushedAt": "2026-11-11T16:03:16Z",
   "createdAt": "2026-03-20T06:40:29Z",
   "license": "MIT",
@@ -41067,10 +41372,10 @@
   "description": "Free Claude Code Fable 5.1, an AI coding tool resource for developers interested in AI-assisted programming and modern software development.",
   "url": "https://github.com/tolsocooperations/free-claude-code",
   "stars": 2,
-  "pushedAt": "2026-12-07T15:01:27Z",
+  "pushedAt": "2026-12-08T15:42:25Z",
   "createdAt": "2026-10-26T19:58:46Z",
   "license": "MIT",
-  "commits": 506,
+  "commits": 508,
   "firstSeen": "2026-10-27",
   "inCatalogue": false,
   "mods": []
@@ -41177,7 +41482,7 @@
   "name": "standby",
   "description": "Standby inside Claude Code: listen to a meeting or talk by voice, with Claude in this session hearing it all. Needs the free Standby app for Mac",
   "url": "https://github.com/mksadoughi/standby/tree/main/lite",
-  "stars": 3,
+  "stars": 4,
   "pushedAt": "2026-11-12T15:43:20Z",
   "createdAt": "2026-10-25T15:57:19Z",
   "license": "MIT",
@@ -41525,10 +41830,10 @@
   "description": "A line above your Claude Code prompt when another Claude Code session on this computer needs you (an approval, an answer), and a toast when one finishes its turn. Reads only the status files Claude Code keeps for its sessions; sends nothing.",
   "url": "https://github.com/Atoll92/agent-standup/tree/main/plugin-band",
   "stars": 476,
-  "pushedAt": "2026-12-06T19:07:59Z",
+  "pushedAt": "2026-12-08T16:22:43Z",
   "createdAt": "2026-10-10T07:48:17Z",
   "license": "MIT",
-  "commits": 519,
+  "commits": 520,
   "firstSeen": "2026-10-25",
   "inCatalogue": true,
   "mods": [
@@ -43246,10 +43551,10 @@
   "description": "Spawns session-owl's background stage agents with a clean origin so they can use its memory tools (a Claude Code platform quirk companion).",
   "url": "https://github.com/avtc/avtc-pi-session-owl/tree/main/claude-subagent-support",
   "stars": 8,
-  "pushedAt": "2026-12-02T15:29:48Z",
+  "pushedAt": "2026-12-08T00:26:41Z",
   "createdAt": "2026-08-28T09:32:19Z",
   "license": "MIT",
-  "commits": 436,
+  "commits": 438,
   "firstSeen": "2026-10-21",
   "inCatalogue": true,
   "mods": [
@@ -44051,10 +44356,10 @@
   "description": "Your Claude Code celebrates when your team scores: a toast with the scorer, a short celebration with the Claude mascot, and the score above your prompt. Follow a competition and pin your team with the claudinho CLI on your machine, then open any match's goals and cards with /claudinho match. Live data: ESPN. Not affiliated with FIFA, any confederation, league or club, or Anthropic.",
   "url": "https://github.com/arturogarrido/claudinho/tree/main/packages/plugin",
   "stars": 38,
-  "pushedAt": "2026-12-07T07:50:12Z",
+  "pushedAt": "2026-12-08T09:45:23Z",
   "createdAt": "2026-06-06T20:38:12Z",
   "license": "MIT",
-  "commits": 379,
+  "commits": 381,
   "firstSeen": "2026-10-18",
   "inCatalogue": true,
   "mods": [
@@ -46818,10 +47123,10 @@
   "description": "AgentBar's Claude Code mod. Observes only: writes what Claude Code decided without asking, and what it measures (context, rate limits, running subagents), to ~/.agentbar/mods.d for the AgentBar app and CLI. Optionally draws one line above the prompt when another agent waits on you.",
   "url": "https://github.com/michalstrnadel/AgentBar/tree/main/Scripts/mods/claude",
   "stars": 17,
-  "pushedAt": "2026-12-04T08:56:29Z",
+  "pushedAt": "2026-12-08T15:28:39Z",
   "createdAt": "2026-07-23T08:51:49Z",
   "license": "MIT",
-  "commits": 517,
+  "commits": 518,
   "firstSeen": "2026-10-16",
   "inCatalogue": true,
   "mods": [
@@ -49813,10 +50118,10 @@
   "description": "Claude Code themes in all three variants of Firelight, the color palette by ridusaini (Coal, Smoulder and Ash). The terminal background and colors follow the theme, and a matching Windows Terminal look and the JetBrains Mono font come with it.",
   "url": "https://github.com/GarvitNangru/claude-code-mods/tree/main/skins/firelight",
   "stars": 34,
-  "pushedAt": "2026-10-25T03:29:38Z",
+  "pushedAt": "2026-12-08T14:18:29Z",
   "createdAt": "2026-10-10T15:57:26Z",
   "license": "MIT",
-  "commits": 13,
+  "commits": 15,
   "firstSeen": "2026-10-11",
   "inCatalogue": true,
   "mods": [
@@ -53506,10 +53811,10 @@
   "description": "Claude Code plugin (mod) that makes the Claude Code terminal UI look like the Claude desktop app: prompt bubbles, markdown tables, mermaid diagrams, folded tool calls, subagent cards, diff pane and context meter.",
   "url": "https://github.com/KyongSik-Yoon/cc-desktop-mod",
   "stars": 15,
-  "pushedAt": "2026-12-05T05:59:11Z",
+  "pushedAt": "2026-12-08T04:46:42Z",
   "createdAt": "2026-10-08T10:36:44Z",
   "license": "MIT",
-  "commits": 250,
+  "commits": 252,
   "firstSeen": "2026-10-09",
   "inCatalogue": true,
   "mods": [
@@ -57315,7 +57620,7 @@
   "description": "Garbage collection for Claude Code's memory: gives a session what the dream accepted, recalls from the archive, and shows what waits for your ruling.",
   "url": "https://github.com/lianmatsuo/remcycle/tree/main/mod",
   "stars": 5,
-  "pushedAt": "2026-11-24T12:45:08Z",
+  "pushedAt": "2026-12-08T12:43:44Z",
   "createdAt": "2026-10-05T23:20:44Z",
   "license": "Apache-2.0",
   "commits": 84,
@@ -58035,10 +58340,10 @@
   "description": "A curated list of Claude Code mods, installable as a plugin marketplace: themes, panes, status lines, portraits.",
   "url": "https://github.com/testy-cool/awesome-claude-code-mods",
   "stars": 8,
-  "pushedAt": "2026-12-07T22:33:49Z",
+  "pushedAt": "2026-12-07T22:42:38Z",
   "createdAt": "2026-10-05T21:05:19Z",
   "license": null,
-  "commits": 155,
+  "commits": 158,
   "firstSeen": "2026-10-06",
   "inCatalogue": false,
   "mods": []
@@ -59543,10 +59848,10 @@
   "description": "🧩 Tested, one-command-install Claude Code mods: guardrails for YOLO mode, live cost & context, panes, pets and more. Plus a curated list of the best community mods.",
   "url": "https://github.com/Singh-AP/awesome-claude-mods",
   "stars": 6,
-  "pushedAt": "2026-12-07T17:22:02Z",
+  "pushedAt": "2026-12-08T17:01:45Z",
   "createdAt": "2026-10-04T12:27:43Z",
   "license": "MIT",
-  "commits": 83,
+  "commits": 84,
   "firstSeen": "2026-10-06",
   "inCatalogue": true,
   "mods": [
@@ -61901,7 +62206,7 @@
   "name": "mod-usage",
   "description": "Shows Claude context, 5-hour and 7-day usage as gradient progress bars above the prompt (Claude Code Desktop / VS Code / mobile). 12 languages.",
   "url": "https://github.com/jack21/claude-mod-usage",
-  "stars": 8,
+  "stars": 9,
   "pushedAt": "2026-10-03T16:37:42Z",
   "createdAt": "2026-10-03T14:57:10Z",
   "license": "MIT",
@@ -62934,7 +63239,7 @@
   "name": "mascot",
   "description": "A desktop mascot overlay that reacts to turns, tool calls and subagents",
   "url": "https://github.com/desuqcafe/cc-mascot/tree/main/mascot",
-  "stars": 6,
+  "stars": 7,
   "pushedAt": "2026-11-01T17:02:57Z",
   "createdAt": "2026-10-03T07:14:20Z",
   "license": "MIT",
@@ -66866,7 +67171,7 @@
   "name": "flightdeck",
   "description": "Flightdeck: a live agent dashboard for Claude Code. Main model vitals, an on-call architect, every permission check, subagent cards and swimlanes, a turn receipt and a session log, all from real session events",
   "url": "https://github.com/scasella/claude-flightdeck",
-  "stars": 394,
+  "stars": 395,
   "pushedAt": "2026-11-19T00:45:25Z",
   "createdAt": "2026-10-02T17:23:13Z",
   "license": "MIT",
@@ -67078,7 +67383,7 @@
   "name": "claude-code-mods",
   "description": "claude code mods and themes",
   "url": "https://github.com/hamzafer/claude-code-mods",
-  "stars": 541,
+  "stars": 542,
   "pushedAt": "2026-11-25T20:52:00Z",
   "createdAt": "2026-10-02T13:15:06Z",
   "license": "MIT",
@@ -68576,7 +68881,7 @@
   "name": "lemo-mod",
   "description": "Claude Code mods: 21 styles and a full set of features you turn on when you need them, for the terminal and the desktop app. · 一键为 Claude 换上新风格，并提供一整套按需开启的功能。",
   "url": "https://github.com/lemomo-ai/lemo-mod",
-  "stars": 95,
+  "stars": 97,
   "pushedAt": "2026-10-17T06:22:59Z",
   "createdAt": "2026-10-02T09:03:55Z",
   "license": "MIT",
@@ -71998,10 +72303,10 @@
   "description": "Keeps a per-turn tally of edits, runs, curls and destructive commands and shows it on the turn footer; a claim with no run flags the spinner, a destructive Bash unfolds its tool group, and an edit-without-run turn suggests running the tests.",
   "url": "https://github.com/yash-gadodia/claude-mods/tree/main/receipt",
   "stars": 3,
-  "pushedAt": "2026-09-22T02:02:51Z",
+  "pushedAt": "2026-12-08T05:47:27Z",
   "createdAt": "2026-09-21T06:10:34Z",
   "license": "MIT",
-  "commits": 8,
+  "commits": 11,
   "firstSeen": "2026-10-06",
   "inCatalogue": true,
   "mods": [
