@@ -1,0 +1,10 @@
+[Unit]
+Description=Mod inbox review page for awesome-claude-code-mods (127.0.0.1:@PORT@)
+
+[Service]
+Environment=MODS_PORT=@PORT@
+ExecStart=@PYTHON@ @REPO@/review/server.py
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

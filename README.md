@@ -136,6 +136,10 @@ Every Monday a GitHub Action opens an issue listing new mods and the ones gainin
 
 Open a pull request that adds the mod to `.claude-plugin/marketplace.json`. The tables in this README are built from that file, with stars and dates refreshed every day. The mod should live in its own public repository with a license, and `claude plugin validate .` should pass in this repo.
 
+## Run the review page
+
+The page behind the keep and skip choices is `review/server.py`. [deploy/README.md](deploy/README.md) says how to install it on a new machine.
+
 ## License
 
 The list is [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Each mod keeps its own license.
