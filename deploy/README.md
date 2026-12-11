@@ -14,19 +14,33 @@ It needs `python3` (standard library only), `git`, systemd with user services, a
 
 2. Install and start the unit. It fills in this clone's path and the port:
 
+   Pick one of the two:
+
    ```bash
-   deploy/install.sh              # port 8130, unit mods-inbox
-   MODS_PORT=8131 MODS_UNIT=mods-inbox-2 deploy/install.sh   # another port and name
-   loginctl enable-linger "$USER" # keep it running when you are logged out
+   deploy/install.sh                                         # default: port 8130, unit mods-inbox
+   MODS_PORT=8131 MODS_UNIT=mods-inbox-2 deploy/install.sh   # or another port and unit name
+   ```
+
+   Then keep it running when you are logged out:
+
+   ```bash
+   loginctl enable-linger "$USER"
    ```
 
 3. Add the route in `deploy/Caddyfile.snippet` to `/etc/caddy/Caddyfile`, then `sudo systemctl reload caddy`.
    The installer prints it with the port you chose.
-   Without Caddy, open `http://127.0.0.1:8130/` directly.
+   Without Caddy, open `http://127.0.0.1:<port>/` directly, with the port you chose (8130 by default).
 
 4. Open `http://mods.localhost/`.
 
-Remove it with `deploy/install.sh --uninstall` and delete the Caddy block.
+Remove it with the same unit name you installed with, then delete the Caddy block:
+
+```bash
+deploy/install.sh --uninstall                      # if you used the default name
+MODS_UNIT=mods-inbox-2 deploy/install.sh --uninstall   # if you set MODS_UNIT
+```
+
+Without `MODS_UNIT` it removes the unit called `mods-inbox`.
 
 ## Push access
 
