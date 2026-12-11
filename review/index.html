@@ -43,6 +43,10 @@
   .stat b { display: block; font-size: 16px; font-weight: 600; }
   .stat small { color: var(--muted-fg); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
   .stat.hot b { color: var(--amber); }
+  .alert { display: none; padding: 8px 20px; font-size: 14px; background: var(--coral-dim); color: var(--coral);
+           border-bottom: 1px solid var(--border); font-weight: 600; }
+  .alert.on { display: block; }
+  .alert.info { background: var(--amber-dim); color: var(--amber); }
   .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--left) 1fr var(--right); }
   .left, .center, .right { display: flex; flex-direction: column; min-height: 0; background: var(--panel); }
   .left { border-right: 1px solid var(--border); }
@@ -141,6 +145,7 @@
       <div class="stat"><b id="s-skipped">0</b><small>Skipped</small></div>
     </div>
   </header>
+  <div class="alert" id="alert" role="alert"></div>
   <div class="grid">
     <aside class="left">
       <div class="filters">
@@ -275,8 +280,52 @@ async function showReadme(id) {
     if (!h.startsWith("#")) { a.href = abs(h, r.blob); a.target = "_blank"; }
   });
 }
-function post(path, body) {
-  return fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+// Choices and notes wait in the outbox until the server confirms them, so a failed save is
+// shown, kept and retried instead of being lost. Only the latest value per repo is kept.
+const outbox = { decide: new Map(), note: new Map() };
+let draining = false, retryTimer, sendError = "", serverError = "";
+function post(path, body, keepalive) {
+  return fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}), keepalive: !!keepalive })
+    .then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok || j.ok === false) throw new Error(j.error || `HTTP ${r.status}`); return j; });
+}
+const waiting = () => outbox.decide.size + outbox.note.size;
+function banner() {
+  const parts = [];
+  if (sendError) parts.push(`${waiting()} change${waiting() === 1 ? "" : "s"} not saved (${sendError}). Retrying every few seconds.`);
+  if (serverError) parts.push(`Saved on this PC but not pushed to GitHub: ${serverError}. The server retries every minute.`);
+  $("alert").textContent = parts.join(" ");
+  $("alert").classList.toggle("on", parts.length > 0);
+}
+async function drain() {
+  if (draining) return;
+  draining = true; clearTimeout(retryTimer);
+  try {
+    for (const kind of ["decide", "note"]) {
+      for (const [id, value] of [...outbox[kind]]) {
+        await post(`/api/${kind}`, kind === "decide" ? { id, verdict: value } : { id, note: value });
+        if (outbox[kind].get(id) === value) outbox[kind].delete(id);
+      }
+    }
+    sendError = "";
+  } catch (e) {
+    sendError = e.message || "no answer from the server";
+    retryTimer = setTimeout(drain, 5000);
+  }
+  draining = false; banner();
+  if (!sendError && waiting()) drain();
+  refreshStatus();
+}
+function send(kind, id, value) { outbox[kind].set(id, value); drain(); }
+async function refreshStatus() {
+  try { serverError = (await (await fetch("/api/status")).json()).error || ""; } catch { serverError = ""; }
+  banner();
+}
+// Last chance when the page closes: send what is still waiting in a way that survives the page.
+function sendRemaining() {
+  saveNote();
+  for (const kind of ["decide", "note"])
+    for (const [id, value] of outbox[kind]) post(`/api/${kind}`, kind === "decide" ? { id, verdict: value } : { id, note: value }, true).catch(() => {});
+  post("/api/flush", {}, true).catch(() => {});
 }
 function move(d) { const ids = shown(); const k = ids.indexOf(cur); if (ids[k + d] !== undefined) cur = ids[k + d]; render(); }
 function nextUnseen() {
@@ -286,12 +335,12 @@ function nextUnseen() {
 function decide(v) {
   const m = mods[cur]; if (!m) return;
   const before = shown();
-  last.push(m.id); verdict[m.id] = v; post("/api/decide", { id: m.id, verdict: TO_SERVER[v] });
+  last.push(m.id); verdict[m.id] = v; send("decide", m.id, TO_SERVER[v]);
   const ids = shown(); const after = before.slice(before.indexOf(cur) + 1).find((i) => ids.includes(i)); if (after !== undefined) cur = after; render();
 }
 function undo() {
   const id = last.pop(); if (!id) return;
-  delete verdict[id]; post("/api/decide", { id, verdict: null });
+  delete verdict[id]; send("decide", id, null);
   cur = mods.findIndex((m) => m.id === id); render();
 }
 document.addEventListener("keydown", (e) => {
@@ -316,15 +365,17 @@ function saveNote() {
   clearTimeout(noteTimer);
   const box = $("note"), m = mods.find((x) => x.id === box.dataset.id);
   if (!m || (m.note || "") === box.value) return;
-  m.note = box.value; post("/api/note", { id: m.id, note: box.value });
+  m.note = box.value; send("note", m.id, box.value);
 }
 $("note").addEventListener("input", () => { clearTimeout(noteTimer); noteTimer = setTimeout(saveNote, 800); });
 $("note").addEventListener("blur", saveNote);
-window.addEventListener("pagehide", saveNote);
-window.addEventListener("pagehide", () => navigator.sendBeacon("/api/flush", "{}"));
+window.addEventListener("pagehide", sendRemaining);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { saveNote(); drain(); } });
+window.addEventListener("beforeunload", (e) => { if (waiting() || sendError) e.preventDefault(); });
+setInterval(refreshStatus, 15000);
 
 (async () => {
-  await post("/api/refresh").catch(() => {});
+  await post("/api/refresh").catch((e) => { serverError = e.message; banner(); });
   const data = await (await fetch("/api/inbox")).json();
   mods = data.mods;
   repos = new Set(mods.map((m) => m.repo)).size;
