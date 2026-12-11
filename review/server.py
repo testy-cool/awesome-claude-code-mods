@@ -67,13 +67,12 @@ def load(path, default):
     return json.load(open(path)) if os.path.exists(path) else default
 
 
-def save(path, data):
+def atomic(path, write):
     """Write the file whole or not at all: a temp file beside it, flushed, then renamed over it."""
     tmp = os.path.join(os.path.dirname(path), "." + os.path.basename(path) + ".tmp")
     try:
         with open(tmp, "w") as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
-            f.write("\n")
+            write(f)
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp, path)
@@ -83,9 +82,35 @@ def save(path, data):
         raise
     fd = os.open(os.path.dirname(path), os.O_RDONLY)
     try:
-        os.fsync(fd)
+        os.fsync(fd)  # a failure here is raised although the new file is already in place
     finally:
         os.close(fd)
+
+
+def save(path, data):
+    def write(f):
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    atomic(path, write)
+
+
+def read_text(path):
+    return open(path).read() if os.path.exists(path) else None
+
+
+def put_back(path, text):
+    """Return a file to what it held before, whatever state a failed save left it in. Best effort."""
+    try:
+        if read_text(path) == text:
+            return
+        if text is None:
+            os.unlink(path)
+        else:
+            atomic(path, lambda f: f.write(text))
+    except Exception as e:
+        print("could not put back", path, repr(e), file=sys.stderr, flush=True)
+        if read_text(path) != text:
+            raise
 
 
 def source_of(repo, mod):
@@ -209,12 +234,15 @@ def decide(key, verdict):
             entry.pop("at", None)
         if not entry:
             del decisions[key]
-        old_market = load(MARKET, {"plugins": []})
-        save(MARKET, market)
+        before = {p: read_text(p) for p in (MARKET, DECISIONS)}
         try:
+            save(MARKET, market)
             save(DECISIONS, decisions)
         except BaseException:
-            save(MARKET, old_market)  # the two files change together or not at all
+            # A save can fail after its rename (the directory fsync), so put both files back:
+            # they change together or not at all, and the page keeps the choice and retries.
+            for p, text in before.items():
+                put_back(p, text)
             raise
         pending[key] = verdict
         commit_later()

@@ -228,31 +228,40 @@ class Problem1GitFailures(Env):
 
 
 class Problem1TwoFiles(Env):
-    def test_a_failed_write_at_either_file_leaves_both_files_as_they_were(self):
+    def test_a_failure_at_any_step_of_either_save_leaves_both_files_as_they_were(self):
         server = load_module("server_two_files", os.path.join(self.work, "review/server.py"))
         paths = [os.path.join(self.work, f) for f in OWN]
         before = [open(p).read() for p in paths]
-        real = server.save
+        real = {"dump": server.json.dump, "fsync": server.os.fsync, "replace": server.os.replace}
         key = self.keys[0]
-        for failing_write in (1, 2):  # 1 = the marketplace, 2 = decisions.json
-            calls = []
+        # Each save (marketplace first, then decisions) does: write, fsync of the file, rename, fsync of the directory.
+        steps = ("write", "fsync", "rename", "directory fsync")
+        for save_no in (1, 2):
+            for step in steps:
+                count = {"dump": 0, "fsync": 0, "replace": 0}
 
-            def flaky(path, data, failing_write=failing_write, calls=calls):
-                calls.append(path)
-                if len(calls) == failing_write:
-                    raise OSError("disk full")
-                return real(path, data)
+                def tick(kind, fn, target, count=count):
+                    def wrapper(*a, **kw):
+                        count[kind] += 1
+                        if count[kind] == target:
+                            raise OSError(f"injected {kind} failure")
+                        return fn(*a, **kw)
+                    return wrapper
 
-            server.save = flaky
-            try:
-                with self.assertRaises(OSError):
-                    server.decide(key, "keep")
-            finally:
-                server.save = real
-                if server.timer:
-                    server.timer.cancel()
-            self.assertEqual([open(p).read() for p in paths], before, f"write {failing_write}")
-            self.assertEqual(server.pending, {})
+                kind, target = {"write": ("dump", save_no), "fsync": ("fsync", 2 * save_no - 1),
+                                "rename": ("replace", save_no), "directory fsync": ("fsync", 2 * save_no)}[step]
+                setattr(server.json if kind == "dump" else server.os, kind, tick(kind, real[kind], target))
+                try:
+                    with self.assertRaises(OSError, msg=f"save {save_no}, {step}"):
+                        server.decide(key, "keep")
+                finally:
+                    for name, fn in real.items():
+                        setattr(server.json if name == "dump" else server.os, name, fn)
+                    if server.timer:
+                        server.timer.cancel()
+                self.assertEqual([open(p).read() for p in paths], before, f"save {save_no}, {step}")
+                self.assertEqual(server.pending, {}, f"save {save_no}, {step}")
+                self.assertEqual([f for f in os.listdir(os.path.join(self.work, "data")) if f.endswith(".tmp")], [])
         # and once the disk works again the same choice goes through, in both files
         self.assertTrue(server.decide(key, "keep"))
         server.timer.cancel()
