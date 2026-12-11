@@ -209,8 +209,13 @@ def decide(key, verdict):
             entry.pop("at", None)
         if not entry:
             del decisions[key]
+        old_market = load(MARKET, {"plugins": []})
         save(MARKET, market)
-        save(DECISIONS, decisions)
+        try:
+            save(DECISIONS, decisions)
+        except BaseException:
+            save(MARKET, old_market)  # the two files change together or not at all
+            raise
         pending[key] = verdict
         commit_later()
     return True

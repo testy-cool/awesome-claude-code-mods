@@ -43,7 +43,7 @@ class Env(unittest.TestCase):
         for key, val in (("user.name", "Test"), ("user.email", "test@example.com")):
             git(self.work, "config", key, val)
         git(self.work, "add", "-A")
-        git(self.work, "commit", "-qm", "test copy of the code")
+        git(self.work, "commit", "-q", "--allow-empty", "-m", "test copy of the code")  # empty on a clean clone
         git(self.work, "push", "-q", "-u", "origin", "main")
         sh("git", "clone", "-q", self.remote, self.other)
         for key, val in (("user.name", "Other"), ("user.email", "other@example.com")):
@@ -225,6 +225,57 @@ class Problem1GitFailures(Env):
             time.sleep(0.2)
         self.assertEqual(self.remote_head(), "Save inbox choices")
         self.assertEqual(self.decisions(self.other if git(self.other, "pull", "-q") else None)[key]["verdict"], "keep")
+
+
+class Problem1TwoFiles(Env):
+    def test_a_failed_write_at_either_file_leaves_both_files_as_they_were(self):
+        server = load_module("server_two_files", os.path.join(self.work, "review/server.py"))
+        paths = [os.path.join(self.work, f) for f in OWN]
+        before = [open(p).read() for p in paths]
+        real = server.save
+        key = self.keys[0]
+        for failing_write in (1, 2):  # 1 = the marketplace, 2 = decisions.json
+            calls = []
+
+            def flaky(path, data, failing_write=failing_write, calls=calls):
+                calls.append(path)
+                if len(calls) == failing_write:
+                    raise OSError("disk full")
+                return real(path, data)
+
+            server.save = flaky
+            try:
+                with self.assertRaises(OSError):
+                    server.decide(key, "keep")
+            finally:
+                server.save = real
+                if server.timer:
+                    server.timer.cancel()
+            self.assertEqual([open(p).read() for p in paths], before, f"write {failing_write}")
+            self.assertEqual(server.pending, {})
+        # and once the disk works again the same choice goes through, in both files
+        self.assertTrue(server.decide(key, "keep"))
+        server.timer.cancel()
+        self.assertEqual(self.decisions()[key]["verdict"], "keep")
+        self.assertIn(key, open(paths[0]).read())
+
+    def test_over_http_a_failed_second_write_is_a_500_and_the_files_match(self):
+        self.start()
+        data = os.path.join(self.work, "data")
+        before = [open(os.path.join(self.work, f)).read() for f in OWN]
+        # decisions.json is read-only, so the marketplace write succeeds and the second one fails.
+        os.chmod(os.path.join(data, "decisions.json"), 0o444)
+        os.chmod(data, 0o555)  # the temp file cannot be created in data/; the marketplace lives elsewhere
+        try:
+            if os.access(data, os.W_OK):
+                self.skipTest("running as a user who ignores directory permissions")
+            s, out = self.req("POST", "/api/decide", {"id": self.keys[0], "verdict": "keep"})
+        finally:
+            os.chmod(data, 0o755)
+            os.chmod(os.path.join(data, "decisions.json"), 0o644)
+        self.assertEqual(s, 500)
+        self.assertEqual([open(os.path.join(self.work, f)).read() for f in OWN], before)
+        self.assertEqual(git(self.work, "status", "--porcelain", "--", *OWN).stdout.strip(), "")
 
 
 class Problem3OnlyOwnFiles(Env):
