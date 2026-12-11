@@ -10,6 +10,9 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-table
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -24,4 +27,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git commit -am "Refresh stars and last update dates"
-          git push
+          bash scripts/push-with-retry.sh origin "$GITHUB_REF_NAME"

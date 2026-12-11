@@ -25,4 +25,4 @@ jobs:
           git add data/inbox.json
           git diff --cached --quiet && exit 0
           git commit -m "Refresh the mod inbox"
-          git push
+          bash scripts/push-with-retry.sh origin "$GITHUB_REF_NAME"
